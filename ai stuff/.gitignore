@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.local
+*.log
+*.tmp
+.cache/
+coverage/
+test-results/
+playwright-report/
+Sentinel-source.zip
+Sentinel-update/
