@@ -18,6 +18,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: 'ai stuff'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,7 +34,7 @@ jobs:
       - name: Retain recent items when a publisher is offline
         uses: actions/cache@v6
         with:
-          path: public/news.json
+          path: 'ai stuff/public/news.json'
           key: sentinel-feed-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: sentinel-feed-v1-
       - run: npm run refresh
@@ -42,7 +45,7 @@ jobs:
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: 'ai stuff/dist'
           retention-days: 1
 
   deploy:
